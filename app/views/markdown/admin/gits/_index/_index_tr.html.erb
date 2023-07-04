@@ -2,17 +2,17 @@
   <%= yield %>
   <td>
     <div data-show-target="item" style="visibility: hidden">
-      <%= link_to({ action: 'show', id: model.id }, data: { turbo_frame: 'modal' }, aria: { label: t('.show') }, class: 'button is-small is-rounded is-light') do %>
-        <i class="fa-solid fa-circle-info has-text-primary"></i>
+      <%= link_to({ controller: 'catalogs', git_id: model.id }, aria: { label: t('markdown.admin.catalogs.index.title') }, class: 'button is-small is-rounded is-light') do %>
+        <i class="fa-solid fa-folder-tree has-text-primary"></i>
       <% end %>
       <%= link_to({ controller: 'posts', git_id: model.id }, aria: { label: t('markdown.admin.posts.index.title') }, class: 'button is-small is-rounded is-light') do %>
-        <i class="fa-solid fa-newspaper has-text-info"></i>
+        <i class="fa-solid fa-newspaper has-text-warning-dark"></i>
       <% end %>
       <%= link_to({ controller: 'assets', git_id: model.id }, aria: { label: t('markdown.admin.assets.index.title') }, class: 'button is-small is-rounded is-light') do %>
         <i class="fa-solid fa-images has-text-success"></i>
       <% end %>
-      <%= link_to({ controller: 'catalogs', git_id: model.id }, aria: { label: t('markdown.admin.catalogs.index.title') }, class: 'button is-small is-rounded is-light') do %>
-        <i class="fa-solid fa-folder-tree has-text-info"></i>
+      <%= link_to({ action: 'show', id: model.id }, data: { turbo_frame: 'modal' }, aria: { label: t('.show') }, class: 'button is-small is-rounded is-light') do %>
+        <i class="fa-solid fa-circle-info has-text-info"></i>
       <% end %>
       <%= link_to({ action: 'edit', id: model.id }, data: { turbo_frame: 'modal' }, aria: { label: t('.edit') }, class: 'button is-small is-rounded is-light') do %>
         <i class="fa-solid fa-pencil has-text-link"></i>
