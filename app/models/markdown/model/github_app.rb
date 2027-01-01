@@ -44,7 +44,7 @@ module Markdown
       user_info = client.user
       logger.debug "\e[35m  Github App info: #{user_info.to_h}  \e[0m"
 
-      github_user = github_users.find_or_initialize_by(uid: user_info['id'])
+      github_user = github_users.find_or_initialize_by(uid: user_info['node_id'].presence || user_info['id'])
       github_user.access_token = r['access_token']
       github_user.name = user_info['name']
       github_user.user_id = user_id
