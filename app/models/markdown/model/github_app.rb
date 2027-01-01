@@ -5,7 +5,7 @@ module Markdown
     included do
       attribute :client_id, :string
       attribute :client_secret, :string
-      attribute :state, :string
+      attribute :state, :string, default: -> { SecureRandom.alphanumeric(32) }
 
       belongs_to :organ, class_name: 'Org::Organ', optional: true
 
@@ -13,7 +13,6 @@ module Markdown
     end
 
     def oauth2_url(scope: 'user,repo,gist', **url_options)
-      self.update state: SecureRandom.alphanumeric(32)
       url_options.with_defaults!(
         controller: '/oauth',
         action: 'github'
