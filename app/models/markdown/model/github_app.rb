@@ -3,6 +3,7 @@ module Markdown
     extend ActiveSupport::Concern
 
     included do
+      attribute :name, :string
       attribute :client_id, :string
       attribute :client_secret, :string
       attribute :state, :string, default: -> { SecureRandom.alphanumeric(32) }
