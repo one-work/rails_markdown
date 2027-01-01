@@ -74,7 +74,7 @@ module Markdown
       inst = insts.find { |i| i.account.login == 'yougexiangfa' }
       r = client.create_app_installation_access_token(inst.id)
 
-      "https://x-access-token:#{r.id}@github.com/#{repo}.git"
+      "https://x-access-token:#{r.token}@github.com/#{repo}.git"
     end
 
   end
