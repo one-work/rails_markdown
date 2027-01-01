@@ -69,12 +69,11 @@ module Markdown
       @client = Octokit::Client.new(bearer_token: jwt)
     end
 
-    def get_token(repo = 'one-work/template')
+    def get_token(account = 'one-work')
       insts = client.list_app_installations
-      inst = insts.find { |i| i.account.login == repo.split('/').first }
+      inst = insts.find { |i| i.account.login == account }
       r = client.create_app_installation_access_token(inst.id)
-
-      "https://x-access-token:#{r.token}@github.com/#{repo}.git"
+      r.token
     end
 
   end
