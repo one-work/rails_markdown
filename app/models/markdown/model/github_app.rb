@@ -51,5 +51,22 @@ module Markdown
       github_user.save!
     end
 
+    def client
+      return @client if defined? @client
+      private_key = OpenSSL::PKey::RSA.new(ENV['GITHUB_PRIVATE_KEY'])
+
+      now = Time.now.to_i
+      jwt = JWT.encode(
+        {
+          iat: now - 60,        # 往前 60 秒，容忍时钟偏差
+          exp: now + 9 * 60,    # 最长不得超过 10 分钟
+          iss: client_id
+        },
+        private_key,
+        'RS256'
+      )
+      @client = Octokit::Client.new(bearer_token: jwt)
+    end
+
   end
 end
