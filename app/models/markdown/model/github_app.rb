@@ -71,7 +71,7 @@ module Markdown
 
     def get_token(repo = 'one-work/one.work')
       insts = client.list_app_installations
-      inst = insts.find { |i| i.account.login == 'yougexiangfa' }
+      inst = insts.find { |i| i.account.login == repo.split('/').first }
       r = client.create_app_installation_access_token(inst.id)
 
       "https://x-access-token:#{r.token}@github.com/#{repo}.git"
