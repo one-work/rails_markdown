@@ -42,7 +42,7 @@ module Markdown
 
       client = Octokit::Client.new access_token: r['access_token']
       user_info = client.user
-      logger.debug "\e[35m  Github App info: #{user_info}  \e[0m"
+      logger.debug "\e[35m  Github App info: #{user_info.to_h}  \e[0m"
 
       github_user = github_users.find_or_initialize_by(uid: user_info['id'])
       github_user.access_token = r['access_token']
