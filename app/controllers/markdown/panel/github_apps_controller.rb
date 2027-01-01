@@ -4,6 +4,7 @@ module Markdown
     private
     def github_app_params
       params.fetch(:github_app, {}).permit(
+        :name,
         :client_id,
         :client_secret
       )
