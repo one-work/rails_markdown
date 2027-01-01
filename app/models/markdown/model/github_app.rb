@@ -53,7 +53,8 @@ module Markdown
 
     def client
       return @client if defined? @client
-      private_key = OpenSSL::PKey::RSA.new(ENV['GITHUB_PRIVATE_KEY'])
+      pem = ENV.fetch('GITHUB_PRIVATE_KEY').gsub('\\n', "\n")
+      private_key = OpenSSL::PKey::RSA.new(pem)
 
       now = Time.now.to_i
       jwt = JWT.encode(
